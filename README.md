@@ -1,5 +1,7 @@
 # Conductor setup
 
+Made by Ardavan Arfaei · [ardavan.ai/skills/conductor](https://ardavan.ai/skills/conductor)
+
 A Claude Code skill that sets a project up as a small team of sessions: one Conductor you talk to, and two to four role sessions that each own one part of the work, on the model that part needs.
 
 It runs in the Claude desktop app, in the Code tab, because it starts and files sessions there.
@@ -21,7 +23,7 @@ Either way, you should end up with `~/.claude/skills/conductor-setup/SKILL.md`.
 
 ## What happens next
 
-The skill asks before it does anything. First it asks what you want to make, who it's for and what comes first. The first time, it also offers to learn how you like to work (four questions, and you can skip them). Then it reads your project and shows you a plan: which roles, what each one owns, which model each one runs on, and what each one does first.
+The skill asks before it does anything. First it asks what you want to make, who it's for and what comes first. The first time, it also offers to learn how you like to work (four questions, and you can skip them). Then it reads your project and shows you a plan: which roles, what each one owns, which model each one runs on, and what each one does first. The plan also lists the starting defaults the team will follow, such as when sessions compact and who may push, and you can change any of them.
 
 Nothing is written and no session starts until you say yes to that plan. After your yes, it writes the team's files into your project, starts the role sessions, and this session becomes the Conductor.
 

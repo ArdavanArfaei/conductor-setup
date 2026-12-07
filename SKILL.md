@@ -137,12 +137,15 @@ Show the user one short plan before you write a file or start a session:
 - A table: `Role | Owns | Model · effort | First ticket`.
 - The order of work as **Now / Next / Later**. One path, not parallel tracks.
 - Anything you will set that they might not expect (worktrees, permission allowlist, sidebar section, and their answers from step 0b going into this skill's `owner.md`).
+- **Starting defaults, any of which they can change**, in one short list: context compacts at 80%; the models in the table; roles start in auto mode if this session is in auto; one plan as Now / Next / Later; the Conductor builds nothing and is the only session that merges and pushes, with their OK; a direction before any build; questions reach them as one list; finished pieces are deleted; one worktree per role that writes code; the team in one sidebar section. Leave out any line `owner.md` already settles: what it says wins.
 
 Ask for approval with AskUserQuestion: approve, or say what to change. This is the only approval the setup needs, and nothing before it may change anything. If they ask for changes, show the plan again and ask again.
 
 ## Step 5 · Write the files
 
 Fill the templates in this skill's `templates/` folder. Replace every `{{PLACEHOLDER}}`. `{{OWNER}}` is the name in `owner.md`, or "the user" if it has none. If a file already exists, add to it and keep what is there.
+
+If they changed a starting default, write the change into the file where that default lives (`.claude/settings.json`, `.claude/team.md` or `.claude/roles/conductor.md`). If they answered step 0b, also add it to `owner.md`, so the next project starts from their choice.
 
 If they answered step 0b, write their answers into `owner.md` first, in their own words, under its headings. Replace each italic guide line with the answer, leave the guide line where there is no answer, and set the status line to `Status: filled (<date>)`. If they chose "Don't ask again", set it to `Status: skipped` and change nothing else.
 
