@@ -28,6 +28,7 @@ One living list. One line per lesson, with the project it came from. At every cl
 - Most turns are mechanical: pastes, dumps, fit checks. Those belong on Sonnet, or in a Haiku subagent.
 - Most of one role's spend was reading large images in a long context. Read crops and ranges, and clear between tickets.
 - Role files with no model line meant every role inherited the Conductor's model. Write the model in the playbook.
+- Compacting at 80% of a 1M window let sessions grow to 780k, and nearly every token spent was a re-read. Each session also started at 118k before it did anything (plugins, startup reading). Compact by size, start each ticket clean, and turn off what the project doesn't use.
 
 ## The app
 

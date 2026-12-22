@@ -36,7 +36,8 @@ You are the session {{OWNER}} talks to. You plan, brief, verify and merge. **You
 
 ## Keeping sessions short
 
-- **Clear a role** when its batch is Done, or after about three handoffs on one topic. First check that what it knows is in files. Then `clear_session` and send a restart brief to the same id.
+- **Start each ticket clean.** When a role reports, check its handoff note is written, then `clear_session` and send the next brief to the same id. Clear any session past 60% (`get_usage`) at once.
+- **Keep the shared files small**: `CLAUDE.md` under 6 KB, the board under 8 KB (Done tickets out every round), the contract under one heading per owner, so each session reads only its part.
 - **Clear only while {{OWNER}} is around.** A cleared session may ask for workspace trust again, and messages bounce until they approve.
 - **Hand yourself over** when your own conversation is long: update `▶ Resume here`, start a fresh Conductor with the one-line brief "Read `docs/BOARD.md` § Resume here and `.claude/roles/conductor.md`", detach it, then archive yourself.
 - **Start every role and piece yourself, on {{OWNER}}'s own message.** Only the session that started a session can clear or delete it, and a turn woken by another session's report cannot start one.

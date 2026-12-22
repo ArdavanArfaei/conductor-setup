@@ -12,7 +12,7 @@ Three levels, and only three:
 | Level | What it is | Lives | Started by |
 |---|---|---|---|
 | **Conductor** | Plans with the user, briefs roles, merges, keeps the board. Builds nothing. | The whole project | The user |
-| **Role** | A standing session that maps to a human job (UI, Backend, Writer…). Owns a set of paths. | The whole project; cleared between features | The Conductor |
+| **Role** | A standing session that maps to a human job (UI, Backend, Writer…). Owns a set of paths. | The whole project; cleared after every ticket | The Conductor |
 | **Piece** | A short-lived session for one feature inside a role, titled `<Role> · <piece>`. | One feature, then deleted | The Conductor, for the role |
 
 Below a piece there are only subagents: helpers that live inside one turn and return a result.
@@ -91,6 +91,7 @@ Now that you know what they want, read what bears on it. Still read-only.
    - **The weight** of each surface: roughly what share of the effort it takes.
    - **Where being wrong is expensive**: money, published facts, production data, the user's reputation.
    - **What is the user's own**: surfaces they edit by hand or decide by taste.
+   - **The plugins it needs**: from `enabledPlugins` in `~/.claude/settings.json`. Every other plugin goes off for this project; its tools load into every session. Connectors added in claude.ai are not plugins and still load: name the ones the project doesn't need in the plan, so the user can turn them off.
 3. If what you read raises a question their answers did not cover, or contradicts them, ask it now in one AskUserQuestion, with options and your recommendation first.
 
 ## Step 2 · Choose the roles
@@ -114,7 +115,7 @@ Then apply these, in order:
 
 ## Step 3 · Give each role a model
 
-Pick the model for the hardest thing the role does **every day**, then go one notch above it. Don't pick for the hardest thing it might ever meet: bump the model for that one ticket and bring it back.
+Sonnet by default. Opus only for a session whose daily work is judgment: the Conductor, a lead, hard design or architecture. Don't pick for the hardest thing a role might ever meet: bump the model for that one ticket and bring it back.
 
 | The role's everyday work | Model · effort |
 |---|---|
@@ -125,6 +126,7 @@ Pick the model for the hardest thing the role does **every day**, then go one no
 
 Rules that hold on every project:
 
+- **Fast mode stays off** unless someone is waiting on something live. It doubles the price.
 - **Never xhigh or max by default.** On the first project that measured it, xhigh everywhere used 43% of the weekly limit and every role said it had not paid off.
 - **The Conductor is the ceiling.** `start_session` can only give a role the Conductor's model or a cheaper one, at the Conductor's effort or lower. So the Conductor runs on the highest tier any role needs. It stays cheap by doing no building, keeping messages short and clearing itself between phases. If the user wants the Conductor on a cheaper model than a role, each higher role costs one approval card through `set_session_model`. Say this once and let them choose.
 - **A piece runs at its role's model or cheaper.** A subagent runs one tier below the session that calls it unless the task is real judgment.
@@ -137,7 +139,7 @@ Show the user one short plan before you write a file or start a session:
 - A table: `Role | Owns | Model · effort | First ticket`.
 - The order of work as **Now / Next / Later**. One path, not parallel tracks.
 - Anything you will set that they might not expect (worktrees, permission allowlist, sidebar section, and their answers from step 0b going into this skill's `owner.md`).
-- **Starting defaults, any of which they can change**, in one short list: context compacts at 80%; the models in the table; roles start in auto mode if this session is in auto; one plan as Now / Next / Later; the Conductor builds nothing and is the only session that merges and pushes, with their OK; a direction before any build; questions reach them as one list; finished pieces are deleted; one worktree per role that writes code; the team in one sidebar section. Leave out any line `owner.md` already settles: what it says wins.
+- **Starting defaults, any of which they can change**, in one short list: sessions compact near 240k tokens, and each role starts every ticket in a clean session; plugins the project doesn't need are off; the models in the table; roles start in auto mode if this session is in auto; one plan as Now / Next / Later; the Conductor builds nothing and is the only session that merges and pushes, with their OK; a direction before any build; questions reach them as one list; finished pieces are deleted; one worktree per role that writes code; the team in one sidebar section. Leave out any line `owner.md` already settles: what it says wins.
 
 Ask for approval with AskUserQuestion: approve, or say what to change. This is the only approval the setup needs, and nothing before it may change anything. If they ask for changes, show the plan again and ask again.
 
@@ -154,7 +156,7 @@ CLAUDE.md                    project facts, the pointer to .claude/team.md, § G
 .claude/team.md              the rules every session follows
 .claude/roles/conductor.md   the Conductor's playbook
 .claude/roles/<role>.md      one playbook per role: owns, reads, model, checks
-.claude/settings.json        autocompact at 80%; a read-only allowlist if the user agreed
+.claude/settings.json        compact near 240k; each unused plugin false in enabledPlugins; a read-only allowlist if the user agreed
 docs/BRIEF.md                goal, audience, scope, constraints, in the user's words
 docs/BOARD.md                the team table, tickets, open questions, § Resume here
 docs/DECISIONS.md            settled decisions, newest first
